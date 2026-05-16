@@ -1,0 +1,25 @@
+{
+  "name": "client",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
+  "main": "src/main.ts",
+  "scripts": {
+    "start:dev": "bun run --watch src/main.ts",
+    "build": "tsgo && tsc-alias -p tsconfig.json",
+    "fmt": "oxfmt ."
+  },
+  "dependencies": {
+    "@rezi-ui/core": "0.1.0-alpha.71",
+    "@rezi-ui/jsx": "0.1.0-alpha.71",
+    "@rezi-ui/node": "0.1.0-alpha.71",
+    "@types/node": "^25.6.0",
+    "@typescript/native-preview": "7.0.0-dev.20260430.1",
+    "socket.io-client": "^4.8.3",
+    "tsc-alias": "^1.8.16"
+  },
+  "packageManager": "pnpm@10.33.2"
+}
