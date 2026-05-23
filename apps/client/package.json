@@ -6,9 +6,10 @@
   "keywords": [],
   "license": "ISC",
   "author": "",
-  "main": "src/main.ts",
+  "main": "main.js",
   "scripts": {
     "start:dev": "bun run --watch src/main.ts",
+    "start": "bun run src/main.ts",
     "build": "tsgo && tsc-alias -p tsconfig.json",
     "fmt": "oxfmt ."
   },

@@ -2,9 +2,8 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "rootDir": "../../", 
-    "jsx": "react",
-    "jsxFactory": "createElement",
-    "jsxFragmentFactory": "Fragment",
+    "jsx": "react-jsx",
+    "jsxImportSource": "@rezi-ui/jsx",
     "paths": {
       "@packages/*": ["../../packages/*"],
       "@shared/*": ["./src/shared/*"],
