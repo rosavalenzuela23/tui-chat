@@ -1,6 +1,32 @@
-import MenuController from '@features/menu/controller.js';
-import Logger from '@packages/shared/utils/logger.js';
+import { createNodeApp } from '@rezi-ui/node';
 
-const menuLogger = new Logger('MENU');
-const menuController = new MenuController(menuLogger);
-menuController.show();
+import Index from './screens/index.js';
+
+const app = createNodeApp({
+  initialState: {
+    page: 'menu:create-room',
+    menuView: {
+      roomName: '',
+    },
+    chatView: {
+      messages: [],
+      roomName: '',
+      input: '',
+    },
+  },
+  config: {
+    fpsCap: 30,
+  },
+});
+
+app.keys({
+  q: () => {
+    app.stop();
+    app.dispose();
+  },
+});
+
+const index = new Index(app);
+app.view((state) => index.renderCurrentScreen(state));
+
+await app.start();
