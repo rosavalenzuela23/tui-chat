@@ -1,4 +1,8 @@
+import { exec } from 'node:child_process';
+
 import { io, Socket } from 'socket.io-client';
+
+import UserService from './user.service.js';
 
 export default class SocketService {
   private static instance: SocketService | null = null;
@@ -15,13 +19,22 @@ export default class SocketService {
   }
 
   constructor(private readonly url: string) {
+    const user = UserService.instance.getUser();
+
     this.socket = io(this.url, {
       autoConnect: true,
       transports: ['websocket'],
+      auth: {
+        username: "rosita",
+        id: 'user-id-placeholder',
+      },
     });
 
     this.socket.on('disconnect', () => {
-      process.exit(0);
+      exec(
+        'notify-send "Connection Lost" "You have been disconnected from the server."',
+        (error, stdout, stderr) => {},
+      );
     });
   }
 }
