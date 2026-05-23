@@ -19,7 +19,7 @@ const rooms = new Map<string, Room>();
 io.on('connection', (socket) => {
   logger.log(`A user connected with id: ${socket.id}`);
 
-  const user = new User(socket, socket.id, 'Username placeholder');
+  const user = new User(socket, socket.id, socket.handshake.auth.username);
 
   socket.on('room:create', (data) => {
     const parsedEvent = CreateRoomEventSchema.parse(data);
@@ -68,6 +68,7 @@ io.on('connection', (socket) => {
       return;
     }
 
+    logger.log(`Message sent to room ${room.name} by user ${user.username}`);
     room.sendMessage(data);
   });
 

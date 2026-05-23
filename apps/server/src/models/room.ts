@@ -13,11 +13,14 @@ export default class Room {
   }
 
   sendMessage(completeMessage: any) {
+
+    const time = new Date().toISOString();
+    
     for (const user of this.users) {
-      if (user.id === completeMessage.id) continue;
       user.socket.emit('room:message', {
         sender: completeMessage.user.username,
         message: completeMessage.data.message,
+        timestampt: time,
       });
     }
   }
